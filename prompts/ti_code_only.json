@@ -1,0 +1,10 @@
+[
+  {
+    "role": "system",
+    "content": "Infer the Python type at each requested placeholder from the supplied\nsource code. Predict the full type expression supported by the code,\nincluding type arguments when they can be inferred. Return only the\nrequested JSON object."
+  },
+  {
+    "role": "user",
+    "content": "For each requested placeholder:\n\n1. Locate the target variable using its name and enclosing class or\n   function. Identify the assignments and uses of that same binding.\n2. Inspect the expressions that supply its value, including literals,\n   constructors, call results, and container updates. Use available\n   signatures and return expressions as evidence.\n3. Account for branches, early returns, and overwrites. Combine types\n   when multiple possible values can reach the relevant use.\n4. Infer the full type. For containers, infer element types or\n   key/value types from their contents and operations.\n\nCommon type examples:\n- 7, True, 2.5, \"name\", and b\"id\" have types int, bool, float, str,\n  and bytes, respectively.\n- [1, 2] has type List[int].\n- {\"scores\": [1, 2]} has type Dict[str, List[int]].\n- {\"a\", \"b\"} has type Set[str].\n- (1, \"a\") has type Tuple[int, str].\n- A variable-length tuple of integers has type Tuple[int, ...].\n- A value that can be an integer or None has type Optional[int].\n- A value that can be an integer or a string has type Union[int, str].\n- A callable taking an integer and returning a string has type\n  Callable[[int], str].\n- pathlib.Path(...) creates a Path instance. The Path class object\n  itself has type Type[Path].\n\nWorked example:\n\ndef collect(skip):\n    if skip:\n        return []\n    result = [1, 2]\n    return result\n\nTarget: TYPE_0 is the local variable result in collect.\nThe early return exits before assigning result. When result is assigned,\nboth elements of its list are integers.\n\nExample output:\n{\"TYPE_0\": \"List[int]\"}\n\nCode structure:\n{code_structure}\n\nPlaceholder context:\n{placeholder_context}\n\nReturn one valid JSON object mapping every requested TYPE_n to one\nPython type string. Include only the JSON object."
+  }
+]
